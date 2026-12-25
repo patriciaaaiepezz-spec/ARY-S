@@ -1,0 +1,632 @@
+﻿:root {
+    --bg: #ffffff;
+    --surface: #faf7f8;
+    --surface-alt: #f5eff1;
+    --ink: #1f1a1c;
+    --muted: #5c5256;
+    --wine: #6b1d2f;
+    --wine-dark: #4e1321;
+    --wine-soft: rgba(107, 29, 47, 0.1);
+    --border: #e5d8dc;
+    --radius: 14px;
+    --shadow: 0 10px 28px rgba(31, 26, 28, 0.06);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+/* Accesibilidad */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--wine);
+    color: #fff;
+    padding: 10px 16px;
+    z-index: 1000;
+}
+
+    .skip-link:focus {
+        left: 12px;
+        top: 12px;
+        border-radius: 8px;
+    }
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 76px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+.brand-text {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--wine);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+    .nav a {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink);
+        transition: color 0.2s ease;
+    }
+
+        .nav a:hover {
+            color: var(--wine);
+        }
+
+.btn-nav {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--wine);
+    color: var(--wine) !important;
+    font-weight: 600;
+}
+
+    .btn-nav:hover {
+        background: var(--wine);
+        color: #fff !important;
+    }
+
+/* Hero */
+.hero {
+    padding: 84px 0 72px;
+    background: radial-gradient(circle at 85% 20%, var(--wine-soft), transparent 48%), var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero h1 {
+    margin: 0 0 16px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.08;
+    color: var(--ink);
+}
+
+.hero p {
+    margin: 0 0 28px;
+    font-size: 1.08rem;
+    color: var(--muted);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Botones */
+.btn-primary,
+.btn-outline,
+.btn-order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1.5px solid transparent;
+}
+
+.btn-primary {
+    padding: 12px 24px;
+    background: var(--wine);
+    color: #fff;
+}
+
+    .btn-primary:hover {
+        background: var(--wine-dark);
+    }
+
+.btn-outline {
+    padding: 12px 24px;
+    background: transparent;
+    border-color: var(--wine);
+    color: var(--wine);
+}
+
+    .btn-outline:hover {
+        background: var(--wine-soft);
+    }
+
+/* Secciones */
+.section {
+    padding: 76px 0;
+}
+
+.section-alt {
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 38px;
+}
+
+    .section-header h2 {
+        margin: 0 0 10px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2rem, 3.5vw, 2.7rem);
+        color: var(--wine);
+    }
+
+    .section-header p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+/* Filtros */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 34px;
+}
+
+.filter-btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .filter-btn:hover {
+        border-color: var(--wine);
+        color: var(--wine);
+    }
+
+    .filter-btn.active {
+        background: var(--wine);
+        border-color: var(--wine);
+        color: #fff;
+    }
+
+/* Grilla de productos */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.img-fallback {
+    display: none;
+    color: var(--wine);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.card-img.placeholder-active .img-fallback {
+    display: block;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.category-tag {
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--wine);
+    background: var(--wine-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.card-body h3 {
+    margin: 2px 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5rem;
+}
+
+.sizes {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.price {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--wine-dark);
+}
+
+.btn-order {
+    padding: 9px 16px;
+    background: var(--wine);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+    .btn-order:hover {
+        background: var(--wine-dark);
+    }
+
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 24px;
+}
+
+/* Cómo comprar */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.step-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.step-number {
+    display: inline-block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--wine);
+    margin-bottom: 6px;
+}
+
+.step-card h3 {
+    margin: 0 0 8px;
+}
+
+.step-card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* Contacto */
+.contact-box {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px 24px;
+}
+
+    .contact-box h2 {
+        margin: 0 0 10px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.3rem;
+        color: var(--wine);
+    }
+
+    .contact-box p {
+        margin: 0 auto 24px;
+        max-width: 520px;
+        color: var(--muted);
+    }
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    background: #fff;
+}
+
+@media (max-width: 720px) {
+    .nav-wrapper {
+        flex-direction: column;
+        padding: 12px 0;
+    }
+
+    .hero {
+        padding: 56px 0 48px;
+    }
+}
+:root {
+    --bg: #ffffff;
+    --surface: #faf4f6;
+    --surface-alt: #f3e6ea;
+    --ink: #23181b;
+    --muted: #635156;
+    --wine: #6b1d2f;
+    --wine-bright: #8a243d;
+    --wine-dark: #450f1c;
+    --wine-soft: rgba(107, 29, 47, 0.12);
+    --gold: #c9a25e;
+    --border: #e4cfd5;
+    --radius: 14px;
+    --shadow: 0 12px 30px rgba(107, 29, 47, 0.1);
+}
+
+/* Barra superior vinotinto sutil */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 4px solid var(--wine);
+    border-bottom: 1px solid var(--border);
+}
+
+.btn-nav {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--wine);
+    border: 1.5px solid var(--wine);
+    color: #fff !important;
+    font-weight: 600;
+}
+
+    .btn-nav:hover {
+        background: var(--wine-dark);
+        border-color: var(--wine-dark);
+    }
+
+/* Hero con bloque degradado vinotinto + texto blanco */
+.hero {
+    padding: 96px 0 84px;
+    background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 55%, var(--wine-bright) 100%);
+    color: #fff;
+    border-bottom: 4px solid var(--gold);
+}
+
+    .hero h1 {
+        margin: 0 0 16px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2.4rem, 5vw, 3.8rem);
+        line-height: 1.08;
+        color: #fff;
+    }
+
+    .hero p {
+        margin: 0 0 28px;
+        font-size: 1.08rem;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero .btn-primary {
+        background: #fff;
+        color: var(--wine-dark);
+    }
+
+        .hero .btn-primary:hover {
+            background: var(--surface-alt);
+        }
+
+    .hero .btn-outline {
+        border-color: rgba(255, 255, 255, 0.75);
+        color: #fff;
+    }
+
+        .hero .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+/* Sección alternativa con más contraste */
+.section-alt {
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Tarjetas de producto con detalle superior vinotinto al pasar el mouse */
+.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--wine);
+    }
+
+.category-tag {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--wine);
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+
+/* Pasos de compra con franja vinotinto y número en dorado */
+.step-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--wine);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.step-number {
+    display: inline-block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+/* Caja de contacto en vinotinto */
+.contact-box {
+    text-align: center;
+    background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 52px 24px;
+    box-shadow: var(--shadow);
+}
+
+    .contact-box h2 {
+        margin: 0 0 10px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.3rem;
+        color: #fff;
+    }
+
+    .contact-box p {
+        margin: 0 auto 24px;
+        max-width: 520px;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    .contact-box .btn-primary {
+        background: #fff;
+        color: var(--wine-dark);
+    }
+
+    .contact-box .btn-outline {
+        border-color: rgba(255, 255, 255, 0.8);
+        color: #fff;
+    }
+
+        .contact-box .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+/* Footer sólido vinotinto oscuro */
+.footer {
+    border-top: 3px solid var(--gold);
+    padding: 26px 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.88);
+    background: var(--wine-dark);
+}
+

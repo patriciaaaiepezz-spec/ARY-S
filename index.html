@@ -1,0 +1,566 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ary Estilo | Moda & Calzado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --vino: #6D1A36;
+            --vino-medio: #9C3A5A;
+            --rosado-base: #F6DCE3;
+            --rosado-suave: #FCEEF2;
+            --rosado-borde: #EBC3CF;
+            --texto: #2D1B22;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--texto);
+        }
+
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .bg-vino {
+            background-color: var(--vino) !important;
+        }
+
+        .bg-vino-medio {
+            background-color: var(--vino-medio) !important;
+        }
+
+        .text-vino {
+            color: var(--vino) !important;
+        }
+
+        .bg-rosado-base {
+            background-color: var(--rosado-base) !important;
+        }
+
+        .bg-rosado-suave {
+            background-color: var(--rosado-suave) !important;
+        }
+
+        .border-rosado {
+            border-color: var(--rosado-borde) !important;
+        }
+
+        .btn-vino {
+            background-color: var(--vino);
+            color: #FFFFFF;
+            border-radius: 4px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 700;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+            .btn-vino:hover {
+                background-color: #4E1126;
+            }
+
+        .cat-filter.active {
+            background-color: var(--vino) !important;
+            color: #FFFFFF !important;
+            border-color: var(--vino) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white">
+
+    <!-- Barra superior rosada -->
+    <div class="bg-rosado-suave border-b border-rosado text-[11px] text-vino py-2 px-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <span class="hidden sm:inline">Pedidos directos por WhatsApp</span>
+            <span class="mx-auto sm:mx-0 font-medium">Compra segura y rápida</span>
+            <div class="hidden md:flex items-center gap-3 text-vino">
+                <a href="#" class="hover:opacity-70"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:opacity-70"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" onclick="sendQuickWhatsApp()" class="hover:opacity-70"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-rosado">
+        <div class="max-w-6xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileMenu()" class="md:hidden text-vino text-xl p-1" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a href="#" class="flex items-center gap-2.5">
+                    <img src="img/logo.jpeg" alt="Ary Estilo" class="h-10 md:h-12 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';" />
+                    <div id="logo-fallback" style="display:none;">
+                        <span class="font-serif-editorial italic text-2xl md:text-3xl font-bold text-vino leading-none">Ary Estilo</span>
+                        <span class="block text-[8px] md:text-[9px] tracking-[0.25em] text-[#9C3A5A] uppercase -mt-0.5">Moda & Calzado</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-7 text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-700">
+                <a href="#" class="hover:text-[#6D1A36] transition">Inicio</a>
+                <a href="#catalogo" onclick="filterCategory('damas')" class="hover:text-[#6D1A36] transition">Damas</a>
+                <a href="#catalogo" onclick="filterCategory('caballeros')" class="hover:text-[#6D1A36] transition">Caballeros</a>
+                <a href="#catalogo" onclick="filterCategory('ninos')" class="hover:text-[#6D1A36] transition">Niños</a>
+                <a href="#calzados-seccion" class="hover:text-[#6D1A36] transition">Calzado</a>
+                <a href="#contacto" class="hover:text-[#6D1A36] transition">Contacto</a>
+            </nav>
+
+            <button onclick="toggleCart()" class="relative flex items-center gap-2 text-vino hover:opacity-80 transition px-2.5 py-1.5">
+                <i class="fa-solid fa-bag-shopping text-lg"></i>
+                <span class="hidden sm:inline text-[11px] font-bold uppercase tracking-widest">Pedido</span>
+                <span id="cart-count" class="bg-vino text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-rosado px-4 py-3 space-y-2 text-xs font-semibold uppercase tracking-wider text-gray-700">
+            <a href="#catalogo" onclick="filterCategory('damas'); toggleMobileMenu();" class="block py-2 border-b border-rosado/50 hover:text-[#6D1A36]">Damas</a>
+            <a href="#catalogo" onclick="filterCategory('caballeros'); toggleMobileMenu();" class="block py-2 border-b border-rosado/50 hover:text-[#6D1A36]">Caballeros</a>
+            <a href="#catalogo" onclick="filterCategory('ninos'); toggleMobileMenu();" class="block py-2 border-b border-rosado/50 hover:text-[#6D1A36]">Niños</a>
+            <a href="#calzados-seccion" onclick="toggleMobileMenu();" class="block py-2 border-b border-rosado/50 hover:text-[#6D1A36]">Calzado</a>
+            <a href="#contacto" onclick="toggleMobileMenu();" class="block py-2 hover:text-[#6D1A36]">Contacto</a>
+        </div>
+    </header>
+
+    <!-- 1. Portada continua y difuminada -->
+    <section class="relative border-b border-rosado overflow-hidden min-h-[480px] sm:min-h-[560px] flex items-center bg-rosado-suave">
+        <img src="img/fondo.jpeg" alt="Portada Ary Estilo"
+             class="absolute inset-0 w-full h-full object-cover object-[65%_18%] md:object-[60%_15%]" />
+        <div class="absolute inset-0 pointer-events-none"
+             style="background: linear-gradient(90deg, rgba(252,238,242,0.88) 0%, rgba(252,238,242,0.68) 28%, rgba(252,238,242,0.25) 52%, rgba(252,238,242,0) 72%);"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-6 py-16 w-full flex items-center">
+            <div class="max-w-lg text-center md:text-left mx-auto md:mx-0">
+                <p class="font-serif-editorial italic text-4xl md:text-5xl text-vino leading-none mb-2">Ary Estilo</p>
+                <h1 class="font-serif-editorial font-semibold text-5xl md:text-6xl uppercase tracking-[0.06em] text-[#2D1B22] leading-[1.02] mb-3">
+                    Tu Estilo<br />Cada Día
+                </h1>
+                <p class="font-serif-editorial italic text-xl md:text-2xl text-[#6D1A36] leading-snug mb-3">
+                    Moda que habla por ti, detalles que enamoran.
+                </p>
+                <p class="text-xs md:text-sm text-[#4A323B] mb-7">
+                    Damas, caballeros, niños y calzado en un solo lugar.
+                </p>
+                <a href="#catalogo" class="btn-vino inline-flex items-center gap-2 px-7 py-3.5 shadow-sm">
+                    Ver Catálogo <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Categorías en círculos -->
+    <section id="categorias" class="max-w-5xl mx-auto px-4 py-11 w-full bg-white">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 text-center">
+            <a href="#catalogo" onclick="filterCategory('damas')" class="group block">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full overflow-hidden border-2 border-rosado group-hover:border-[#6D1A36] transition p-0.5 bg-white">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=400&q=80" alt="Damas" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition" />
+                </div>
+                <span class="block mt-2.5 text-[11px] font-bold uppercase tracking-wider text-gray-800 group-hover:text-[#6D1A36]">Damas</span>
+            </a>
+            <a href="#catalogo" onclick="filterCategory('caballeros')" class="group block">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full overflow-hidden border-2 border-rosado group-hover:border-[#6D1A36] transition p-0.5 bg-white">
+                    <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=400&q=80" alt="Caballeros" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition" />
+                </div>
+                <span class="block mt-2.5 text-[11px] font-bold uppercase tracking-wider text-gray-800 group-hover:text-[#6D1A36]">Caballeros</span>
+            </a>
+            <a href="#catalogo" onclick="filterCategory('ninos')" class="group block">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full overflow-hidden border-2 border-rosado group-hover:border-[#6D1A36] transition p-0.5 bg-white">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=400&q=80" alt="Niños" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition" />
+                </div>
+                <span class="block mt-2.5 text-[11px] font-bold uppercase tracking-wider text-gray-800 group-hover:text-[#6D1A36]">Niños</span>
+            </a>
+            <a href="#calzados-seccion" onclick="filterShoes('todos')" class="group block">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full overflow-hidden border-2 border-rosado group-hover:border-[#6D1A36] transition p-0.5 bg-white">
+                    <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=400&q=80" alt="Calzado" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition" />
+                </div>
+                <span class="block mt-2.5 text-[11px] font-bold uppercase tracking-wider text-gray-800 group-hover:text-[#6D1A36]">Calzado</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. Triple bloque editorial -->
+    <section class="max-w-6xl mx-auto px-3 sm:px-4 pb-10 w-full">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-rosado-suave border border-rosado rounded-md overflow-hidden flex flex-col">
+                <div class="p-5 text-center">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-vino">Ropa Damas</h3>
+                    <p class="text-[11px] text-gray-600 mt-1">Conjuntos, vestidos y tops.</p>
+                    <a href="#catalogo" onclick="filterCategory('damas')" class="btn-vino inline-block mt-3 px-5 py-2">Ver</a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80" alt="Damas" class="w-full h-44 object-cover mt-auto" />
+            </div>
+            <div class="bg-rosado-suave border border-rosado rounded-md overflow-hidden flex flex-col">
+                <div class="p-5 text-center">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-vino">Caballeros & Niños</h3>
+                    <p class="text-[11px] text-gray-600 mt-1">Comodidad para toda la familia.</p>
+                    <a href="#catalogo" onclick="filterCategory('caballeros')" class="btn-vino inline-block mt-3 px-5 py-2">Ver</a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80" alt="Caballeros" class="w-full h-44 object-cover mt-auto" />
+            </div>
+            <div class="bg-rosado-suave border border-rosado rounded-md overflow-hidden flex flex-col">
+                <div class="p-5 text-center">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-vino">Calzado</h3>
+                    <p class="text-[11px] text-gray-600 mt-1">Estilo en cada paso.</p>
+                    <a href="#calzados-seccion" class="btn-vino inline-block mt-3 px-5 py-2">Ver</a>
+                </div>
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80" alt="Calzado" class="w-full h-44 object-cover mt-auto" />
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Catálogo de Ropa -->
+    <main id="catalogo" class="max-w-6xl mx-auto px-3 sm:px-4 py-6 w-full flex-1">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6 border-b border-rosado pb-3">
+            <h2 class="text-sm md:text-base font-bold uppercase tracking-[0.2em] text-vino text-center md:text-left">
+                Catálogo de Ropa
+            </h2>
+            <div class="flex flex-wrap justify-center md:justify-end gap-1.5 sm:gap-2">
+                <button onclick="filterCategory('todos')" data-cat="todos" class="cat-filter active px-3 sm:px-4 py-2 border border-rosado rounded text-[10px] font-bold uppercase">Todos</button>
+                <button onclick="filterCategory('damas')" data-cat="damas" class="cat-filter px-3 sm:px-4 py-2 border border-rosado rounded text-[10px] font-bold uppercase bg-white hover:border-[#6D1A36]">Damas</button>
+                <button onclick="filterCategory('caballeros')" data-cat="caballeros" class="cat-filter px-3 sm:px-4 py-2 border border-rosado rounded text-[10px] font-bold uppercase bg-white hover:border-[#6D1A36]">Caballeros</button>
+                <button onclick="filterCategory('ninos')" data-cat="ninos" class="cat-filter px-3 sm:px-4 py-2 border border-rosado rounded text-[10px] font-bold uppercase bg-white hover:border-[#6D1A36]">Niños</button>
+            </div>
+        </div>
+
+        <div id="ropa-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+
+        <!-- 5. Sección Separada de Calzados -->
+        <section id="calzados-seccion" class="mt-14 pt-8 border-t border-rosado">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+                <h2 class="text-sm md:text-base font-bold uppercase tracking-[0.2em] text-vino text-center md:text-left">
+                    Todo el Calzado
+                </h2>
+                <div class="flex flex-wrap justify-center md:justify-end gap-1.5 sm:gap-2">
+                    <button onclick="filterShoes('todos')" data-shoe="todos" class="shoe-filter bg-vino text-white px-3 sm:px-4 py-2 border border-[#6D1A36] rounded text-[10px] font-bold uppercase">Todos</button>
+                    <button onclick="filterShoes('damas')" data-shoe="damas" class="shoe-filter bg-white border border-rosado px-3 sm:px-4 py-2 rounded text-[10px] font-bold uppercase hover:border-[#6D1A36]">Damas</button>
+                    <button onclick="filterShoes('caballeros')" data-shoe="caballeros" class="shoe-filter bg-white border border-rosado px-3 sm:px-4 py-2 rounded text-[10px] font-bold uppercase hover:border-[#6D1A36]">Caballeros</button>
+                    <button onclick="filterShoes('ninos')" data-shoe="ninos" class="shoe-filter bg-white border border-rosado px-3 sm:px-4 py-2 rounded text-[10px] font-bold uppercase hover:border-[#6D1A36]">Niños</button>
+                </div>
+            </div>
+
+            <div id="calzados-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+        </section>
+    </main>
+
+    <!-- 6. Franja de confianza -->
+    <section class="bg-white border-t border-rosado mt-12">
+        <div class="max-w-6xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="flex flex-col items-center gap-1.5 text-xs text-gray-700">
+                <i class="fa-solid fa-truck-fast text-vino text-lg"></i>
+                <span class="font-semibold">Envíos Rápidos</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 text-xs text-gray-700">
+                <i class="fa-brands fa-whatsapp text-vino text-lg"></i>
+                <span class="font-semibold">Pedido por WhatsApp</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 text-xs text-gray-700">
+                <i class="fa-solid fa-shield-halved text-vino text-lg"></i>
+                <span class="font-semibold">Calidad Garantizada</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 text-xs text-gray-700">
+                <i class="fa-solid fa-headset text-vino text-lg"></i>
+                <span class="font-semibold">Atención Directa</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer rosado -->
+    <footer id="contacto" class="bg-rosado-base border-t border-rosado text-[#2D1B22] pt-10 pb-6 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start text-xs">
+            <div class="md:col-span-4">
+                <h3 class="font-serif-editorial italic text-3xl font-bold text-vino leading-none mb-2">Ary Estilo</h3>
+                <p class="text-gray-700 text-[11px] mb-3">Moda y calzado con pedidos directos por WhatsApp.</p>
+                <div class="flex gap-3 text-vino text-base">
+                    <a href="#" class="hover:opacity-75"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:opacity-75"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" onclick="sendQuickWhatsApp()" class="hover:opacity-75"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="md:col-span-8">
+                <h4 class="font-bold uppercase tracking-widest text-vino mb-2">Recibe novedades por WhatsApp</h4>
+                <div class="flex flex-col sm:flex-row gap-2 max-w-md mb-5">
+                    <input id="news-phone" type="text" placeholder="Tu número o correo" class="flex-1 px-3 py-2.5 text-xs bg-white border border-rosado rounded focus:outline-none focus:border-[#6D1A36]" />
+                    <button onclick="sendQuickWhatsApp()" class="btn-vino px-5 py-2.5">Suscribirme</button>
+                </div>
+                <div class="flex flex-wrap gap-5 text-[11px] text-gray-700 border-t border-rosado pt-4">
+                    <a href="#catalogo" onclick="filterCategory('damas')" class="hover:text-[#6D1A36]">Damas</a>
+                    <a href="#catalogo" onclick="filterCategory('caballeros')" class="hover:text-[#6D1A36]">Caballeros</a>
+                    <a href="#catalogo" onclick="filterCategory('ninos')" class="hover:text-[#6D1A36]">Niños</a>
+                    <a href="#calzados-seccion" class="hover:text-[#6D1A36]">Calzado</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-6 pt-4 border-t border-rosado text-center text-[11px] text-gray-600">
+            © 2026 Ary Estilo. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Panel lateral del Pedido / Carrito -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-rosado">
+        <div class="bg-vino text-white p-4 sm:p-5 flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-[0.2em]">Tu Pedido</h3>
+            <button onclick="toggleCart()" class="text-white hover:text-[#F6DCE3] text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+            <p class="text-center text-gray-500 py-10 text-xs">Aún no has agregado productos a tu pedido.</p>
+        </div>
+        <div class="p-4 sm:p-5 border-t border-rosado bg-rosado-suave space-y-3">
+            <input id="customer-name" type="text" placeholder="Tu nombre" class="w-full px-3 py-2.5 text-xs border border-rosado rounded bg-white focus:outline-none focus:border-[#6D1A36]" />
+            <input id="customer-address" type="text" placeholder="Ciudad / Dirección de entrega" class="w-full px-3 py-2.5 text-xs border border-rosado rounded bg-white focus:outline-none focus:border-[#6D1A36]" />
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-xs uppercase tracking-wider text-gray-700 font-semibold">Total estimado:</span>
+                <span id="cart-total" class="text-lg font-bold text-vino">$0.00</span>
+            </div>
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3.5 rounded font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-base"></i> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal de Detalle de Producto -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60" onclick="if(event.target===this) closeProductModal()">
+        <div class="bg-white border border-rosado rounded-md max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 relative">
+            <button onclick="closeProductModal()" aria-label="Cerrar detalle"
+                    class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 border border-rosado text-vino flex items-center justify-center hover:bg-[#6D1A36] hover:text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="bg-rosado-suave flex items-center justify-center min-h-[280px] md:min-h-[380px] border-b md:border-b-0 md:border-r border-rosado overflow-hidden">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+            </div>
+
+            <div class="p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <p id="modal-cat" class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9C3A5A] mb-1"></p>
+                    <h3 id="modal-name" class="font-serif-editorial text-3xl font-bold text-[#2D1B22] leading-tight mb-2"></h3>
+                    <p id="modal-price" class="text-xl font-bold text-vino mb-3"></p>
+                    <p id="modal-desc" class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-5"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <label for="modal-talla" class="text-[11px] uppercase font-bold text-gray-600">Talla:</label>
+                        <select id="modal-talla" class="flex-1 border border-rosado rounded px-3 py-2 text-xs bg-white focus:outline-none focus:border-[#6D1A36]"></select>
+                    </div>
+                    <button id="modal-add-btn" class="btn-vino w-full py-3">
+                        Agregar al Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+            const WHATSAPP_NUMBER = "584120789189";
+
+            const ropaProductos = [
+              { id: 1, nombre: "Blusa Tejida", categoria: "damas", precio: 15.00, descripcion: "Blusa tejida con cuello, talla única.", tallas: ["Única"], imagen: "img/dama.blusatejidaconcuello15.jpeg" },
+              { id: 2, nombre: "Body Licra", categoria: "damas", precio: 18.00, descripcion: "Body en licra ajustable.", tallas: ["M", "L"], imagen: "img/dama.bodylicra18.jpeg" },
+              { id: 3, nombre: "Bragas", categoria: "damas", precio: 25.00, descripcion: "Bragas de corte favorecedor.", tallas: ["S", "M", "L"], imagen: "img/dama.bragas25.jpeg" },
+              { id: 4, nombre: "Chaqueta de Encaje", categoria: "damas", precio: 25.00, descripcion: "Chaqueta de encaje, talla única.", tallas: ["Única"], imagen: "img/dama.chaquetaencaje25.jpeg" },
+              { id: 5, nombre: "Conjunto Lunares", categoria: "damas", precio: 26.00, descripcion: "Conjunto estampado con lunares/rayas.", tallas: ["S", "M", "L", "XL"], imagen: "img/dama.conjuntolunaresraya.jpeg" },
+              { id: 6, nombre: "Conjunto Tejido", categoria: "damas", precio: 25.00, descripcion: "Conjunto tejido tipo suéter/mono, talla única.", tallas: ["Única"], imagen: "img/dama.conjuntosuetermono.jpeg" },
+              { id: 7, nombre: "Conjunto", categoria: "damas", precio: 27.00, descripcion: "Conjunto tipo kimono.", tallas: ["S", "M", "L"], imagen: "img/dama.conjunttipokimono27.jpeg" },
+              { id: 8, nombre: "Suéter Tejido", categoria: "damas", precio: 23.00, descripcion: "Suéter tejido cómodo, talla única.", tallas: ["Única"], imagen: "img/dama.suetertejido23.jpeg" },
+              { id: 9, nombre: "Vestido Tejido", categoria: "damas", precio: 22.00, descripcion: "Vestido tejido, talla única.", tallas: ["Única"], imagen: "img/dama.vestidotejido22.jpeg" },
+              { id: 10, nombre: "Chaquetas", categoria: "damas", precio: 28.00, descripcion: "Chaquetas de dama, talla única.", tallas: ["Única"], imagen: "img/damachaquetam.28.jpeg" }
+            ];
+
+            const calzadosProductos = [
+              { id: 101, nombre: "Tacones Vino", para: "damas", precio: 42.00, descripcion: "Tacón medio con plantilla acolchada.", tallas: ["36", "37", "38", "39", "40"], imagen: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80" },
+              { id: 102, nombre: "Deportivos Urbanos", para: "caballeros", precio: 48.00, descripcion: "Suela ligera antideslizante.", tallas: ["40", "41", "42", "43", "44"], imagen: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" },
+              { id: 103, nombre: "Tenis Infantiles", para: "ninos", precio: 26.00, descripcion: "Con velcro reforzado.", tallas: ["26", "28", "30", "32", "34"], imagen: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80" },
+              { id: 104, nombre: "Botines Elegantes", para: "damas", precio: 52.00, descripcion: "Diseño moderno para cualquier ocasión.", tallas: ["36", "37", "38", "39"], imagen: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=600&q=80" }
+            ];
+
+            let cart = [];
+            let activeModalProductId = null;
+
+            function toggleMobileMenu() {
+              document.getElementById('mobile-menu').classList.toggle('hidden');
+            }
+
+            function renderCard(item) {
+              const tallas = item.tallas.map(t => `<option value="${t}">${t}</option>`).join('');
+              return `
+                <article class="bg-white border border-rosado rounded overflow-hidden flex flex-col text-center hover:border-[#6D1A36] transition">
+                  <div onclick="openProductModal(${item.id})" class="relative h-48 sm:h-60 bg-rosado-suave overflow-hidden border-b border-rosado cursor-pointer">
+                    <img src="${item.imagen}" alt="${item.nombre}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                  </div>
+                  <div class="p-3 sm:p-4 flex flex-col flex-1">
+                    <h3 onclick="openProductModal(${item.id})" class="text-[11px] sm:text-xs font-bold text-gray-900 mb-1 leading-snug cursor-pointer hover:text-[#6D1A36]">${item.nombre}</h3>
+                    <p class="text-[10px] sm:text-[11px] text-gray-500 mb-1.5 flex-1 leading-relaxed">${item.descripcion}</p>
+                    <p class="text-sm font-bold text-vino mb-2">$${item.precio.toFixed(2)}</p>
+                    <div class="flex items-center justify-center gap-1.5 mb-2.5">
+                      <label class="text-[9px] sm:text-[10px] uppercase text-gray-500 font-semibold">Talla:</label>
+                      <select id="talla-${item.id}" class="border border-rosado rounded px-1.5 py-1 text-[10px] sm:text-[11px] bg-white focus:outline-none focus:border-[#6D1A36]">
+                        ${tallas}
+                      </select>
+                    </div>
+                    <button onclick="addToCart(${item.id})" class="btn-vino w-full py-2 sm:py-2.5">
+                      Agregar al Pedido
+                    </button>
+                  </div>
+                </article>
+              `;
+            }
+
+            function renderRopa(cat = 'todos') {
+              const grid = document.getElementById('ropa-grid');
+              const items = cat === 'todos' ? ropaProductos : ropaProductos.filter(p => p.categoria === cat);
+              grid.innerHTML = items.map(i => renderCard(i)).join('');
+            }
+
+            function renderCalzados(para = 'todos') {
+              const grid = document.getElementById('calzados-grid');
+              const items = para === 'todos' ? calzadosProductos : calzadosProductos.filter(p => p.para === para);
+              grid.innerHTML = items.map(i => renderCard(i)).join('');
+            }
+
+            function filterCategory(cat) {
+              document.querySelectorAll('.cat-filter').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+              renderRopa(cat);
+            }
+
+            function filterShoes(para) {
+              document.querySelectorAll('.shoe-filter').forEach(b => {
+                if (b.dataset.shoe === para) {
+                  b.classList.add('bg-vino', 'text-white', 'border-[#6D1A36]');
+                  b.classList.remove('bg-white', 'border-rosado');
+                } else {
+                  b.classList.remove('bg-vino', 'text-white', 'border-[#6D1A36]');
+                  b.classList.add('bg-white', 'border-rosado');
+                }
+              });
+              renderCalzados(para);
+            }
+
+            function addToCart(id) {
+              const all = [...ropaProductos, ...calzadosProductos];
+              const p = all.find(i => i.id === id);
+              const talla = document.getElementById(`talla-${id}`).value;
+              const exist = cart.find(i => i.id === id && i.talla === talla);
+              if (exist) exist.cantidad++;
+              else cart.push({ ...p, talla, cantidad: 1 });
+              updateCartUI();
+              toggleCart(true);
+            }
+
+            function updateQty(idx, delta) {
+              cart[idx].cantidad += delta;
+              if (cart[idx].cantidad <= 0) cart.splice(idx, 1);
+              updateCartUI();
+            }
+
+            function updateCartUI() {
+              const count = cart.reduce((s, i) => s + i.cantidad, 0);
+              const total = cart.reduce((s, i) => s + i.precio * i.cantidad, 0);
+              document.getElementById('cart-count').textContent = count;
+              document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+              const c = document.getElementById('cart-items');
+              if (!cart.length) {
+                c.innerHTML = `<p class="text-center text-gray-500 py-10 text-xs">Aún no has agregado productos a tu pedido.</p>`;
+                return;
+              }
+              c.innerHTML = cart.map((i, idx) => `
+                <div class="flex gap-3 items-center border-b border-rosado pb-3">
+                  <img src="${i.imagen}" class="w-16 h-16 object-cover border border-rosado" />
+                  <div class="flex-1 min-w-0">
+                    <h4 class="font-semibold text-xs text-gray-900 truncate">${i.nombre}</h4>
+                    <p class="text-[11px] text-gray-500">Talla: ${i.talla} • $${i.precio.toFixed(2)} c/u</p>
+                    <div class="flex items-center gap-2 mt-1.5">
+                      <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 border border-rosado rounded text-xs font-bold hover:bg-[#FCEEF2]">-</button>
+                      <span class="text-xs font-semibold">${i.cantidad}</span>
+                      <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 border border-rosado rounded text-xs font-bold hover:bg-[#FCEEF2]">+</button>
+                    </div>
+                  </div>
+                  <div class="text-xs font-bold text-vino">$${(i.precio * i.cantidad).toFixed(2)}</div>
+                </div>
+              `).join('');
+            }
+
+            function toggleCart(forceOpen = null) {
+              const d = document.getElementById('cart-drawer');
+              const o = document.getElementById('cart-overlay');
+              const open = forceOpen !== null ? forceOpen : d.classList.contains('translate-x-full');
+              d.classList.toggle('translate-x-full', !open);
+              o.classList.toggle('hidden', !open);
+            }
+
+            function openProductModal(id) {
+              const all = [...ropaProductos, ...calzadosProductos];
+              const item = all.find(p => p.id === id);
+              if (!item) return;
+
+              activeModalProductId = id;
+              document.getElementById('modal-img').src = item.imagen;
+              document.getElementById('modal-img').alt = item.nombre;
+              document.getElementById('modal-cat').textContent = item.categoria || item.para || 'Catálogo';
+              document.getElementById('modal-name').textContent = item.nombre;
+              document.getElementById('modal-price').textContent = `$${item.precio.toFixed(2)}`;
+              document.getElementById('modal-desc').textContent = item.descripcion;
+
+              const select = document.getElementById('modal-talla');
+              select.innerHTML = item.tallas.map(t => `<option value="${t}">${t}</option>`).join('');
+
+              const cardSelect = document.getElementById(`talla-${id}`);
+              if (cardSelect) select.value = cardSelect.value;
+
+              const btn = document.getElementById('modal-add-btn');
+              btn.onclick = () => {
+                const chosenSize = select.value;
+                const exist = cart.find(i => i.id === item.id && i.talla === chosenSize);
+                if (exist) exist.cantidad++;
+                else cart.push({ ...item, talla: chosenSize, cantidad: 1 });
+                updateCartUI();
+                closeProductModal();
+                toggleCart(true);
+              };
+
+              const modal = document.getElementById('product-modal');
+              modal.classList.remove('hidden');
+              modal.classList.add('flex');
+            }
+
+            function closeProductModal() {
+              const modal = document.getElementById('product-modal');
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+              activeModalProductId = null;
+            }
+
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') closeProductModal();
+            });
+
+            function sendWhatsAppOrder() {
+              if (!cart.length) return alert("Agrega al menos un producto.");
+              const name = document.getElementById('customer-name').value.trim() || "Cliente";
+              const addr = document.getElementById('customer-address').value.trim() || "Por confirmar";
+              const total = cart.reduce((s, i) => s + i.precio * i.cantidad, 0);
+              let msg = `¡Hola *Ary Estilo*! Quiero hacer el siguiente pedido:\n\n`;
+              cart.forEach(i => msg += `• ${i.cantidad}x ${i.nombre} (Talla ${i.talla}) - $${(i.precio * i.cantidad).toFixed(2)}\n`);
+              msg += `\n*Total estimado:* $${total.toFixed(2)}\n*Nombre:* ${name}\n*Entrega:* ${addr}`;
+              window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+            }
+
+            function sendQuickWhatsApp() {
+              window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("¡Hola Ary Estilo! Quisiera más información.")}`, '_blank');
+            }
+
+            renderRopa();
+            renderCalzados();
+    </script>
+</body>
+</html>
